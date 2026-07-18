@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply antialiased;
+}
+
+/* Signature: earth-strata motif — layered mineral bands */
+.strata-bar {
+  height: 5px;
+  background: linear-gradient(
+    to right,
+    #e3a834 0 22%,
+    #9f4c16 22% 44%,
+    #6b3217 44% 66%,
+    #47505c 66% 84%,
+    #8a97a3 84% 100%
+  );
+}
+
+.strata-hero {
+  background:
+    linear-gradient(178deg,
+      transparent 0 34%,
+      #3d180933 34% 46%,
+      #6b321755 46% 58%,
+      #9f4c1677 58% 70%,
+      #d98b1f99 70% 82%,
+      #e3a834cc 82% 100%);
+  mask-image: linear-gradient(to bottom, transparent, black 30%);
+}
+
+.strata-chip {
+  width: 56px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #e3a834, #9f4c16, #47505c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
