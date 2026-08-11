@@ -8,7 +8,7 @@ import type { FieldDef, Record_ } from '@/lib/types'
 import { Badge, Button, Card, EmptyState, Input, Modal, Select, Stat } from '@/components/ui'
 
 function cellValue(f: FieldDef, v: unknown, sym: string): React.ReactNode {
-  if (v === undefined || v === null || v === '') return <span className="text-ink-300">—</span>
+  if (v === undefined || v === null || v === '') return <span className="text-txt-muted">—</span>
   if (f.type === 'badge') return <Badge value={String(v)} />
   if (f.type === 'currency') return <span className="font-mono text-[13px]">{fullMoney(sym, Number(v))}</span>
   if (f.type === 'number') return <span className="font-mono text-[13px]">{Number(v).toLocaleString()}</span>
@@ -32,7 +32,7 @@ export default function ModulePage() {
     return all.filter((r) => Object.values(r).some((v) => String(v).toLowerCase().includes(needle)))
   }, [demo, moduleId, q])
 
-  if (!mod) return <p className="text-sm text-ink-500">Module not found.</p>
+  if (!mod) return <p className="text-sm text-txt-secondary">Module not found.</p>
 
   const tableFields = mod.fields.filter((f) => f.inTable)
   const canWrite = user?.role !== 'viewer'
@@ -64,8 +64,8 @@ export default function ModulePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 dark:text-ink-50">{mod.name}</h1>
-          <p className="text-sm text-ink-500 dark:text-ink-400">{mod.description}</p>
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">{mod.name}</h1>
+          <p className="text-sm text-txt-secondary">{mod.description}</p>
         </div>
         {canWrite && demo && (
           <Button onClick={startCreate}><Plus size={15} /> New record</Button>
@@ -89,42 +89,42 @@ export default function ModulePage() {
           )}
 
           <Card>
-            <div className="flex items-center gap-2 border-b border-ink-100 px-4 py-3 dark:border-ink-800">
-              <Search size={15} className="text-ink-400" />
+            <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+              <Search size={15} className="text-txt-muted" />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={`Search ${mod.name.toLowerCase()}…`}
-                className="w-full bg-transparent text-sm outline-none placeholder:text-ink-400"
+                className="w-full bg-transparent text-sm outline-none placeholder:text-txt-muted"
               />
-              <span className="whitespace-nowrap text-xs text-ink-400">{rows.length} records</span>
+              <span className="whitespace-nowrap text-xs text-txt-muted">{rows.length} records</span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-ink-100 text-xs uppercase tracking-wide text-ink-500 dark:border-ink-800 dark:text-ink-400">
+                  <tr className="border-b-2 border-accent/30 bg-card text-xs uppercase tracking-wider text-txt-secondary">
                     {tableFields.map((f) => <th key={f.key} className="px-4 py-2.5 font-semibold">{f.label}</th>)}
                     {canWrite && <th className="px-4 py-2.5" />}
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r) => (
-                    <tr key={r.id} className="border-b border-ink-50 last:border-0 hover:bg-ink-50/70 dark:border-ink-800/60 dark:hover:bg-ink-800/40">
+                    <tr key={r.id} className="border-b border-line last:border-0 hover:bg-accent/10">
                       {tableFields.map((f) => (
-                        <td key={f.key} className="px-4 py-2.5 text-ink-800 dark:text-ink-100">{cellValue(f, r[f.key], org.currencySymbol)}</td>
+                        <td key={f.key} className="px-4 py-2.5 text-white">{cellValue(f, r[f.key], org.currencySymbol)}</td>
                       ))}
                       {canWrite && (
                         <td className="px-4 py-2.5">
                           <div className="flex justify-end gap-1">
-                            <button onClick={() => startEdit(r)} aria-label="Edit" className="rounded-md p-1.5 text-ink-500 hover:bg-ink-100 hover:text-ink-800 dark:hover:bg-ink-700"><Pencil size={14} /></button>
-                            <button onClick={() => setConfirmDelete(r)} aria-label="Delete" className="rounded-md p-1.5 text-ink-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/30"><Trash2 size={14} /></button>
+                            <button onClick={() => startEdit(r)} aria-label="Edit" className="rounded-md p-1.5 text-txt-secondary hover:bg-line hover:text-white"><Pencil size={14} /></button>
+                            <button onClick={() => setConfirmDelete(r)} aria-label="Delete" className="rounded-md p-1.5 text-txt-secondary hover:bg-danger/10 hover:text-danger"><Trash2 size={14} /></button>
                           </div>
                         </td>
                       )}
                     </tr>
                   ))}
                   {rows.length === 0 && (
-                    <tr><td colSpan={tableFields.length + 1} className="px-4 py-8 text-center text-sm text-ink-400">No records match your search.</td></tr>
+                    <tr><td colSpan={tableFields.length + 1} className="px-4 py-8 text-center text-sm text-txt-muted">No records match your search.</td></tr>
                   )}
                 </tbody>
               </table>
@@ -164,7 +164,7 @@ export default function ModulePage() {
 
       {/* Delete confirmation */}
       <Modal open={!!confirmDelete} title="Delete record" onClose={() => setConfirmDelete(null)}>
-        <p className="text-sm text-ink-600 dark:text-ink-300">
+        <p className="text-sm text-txt-secondary">
           This record will be removed from {mod.name}. This is a soft-delete in production — the audit trail keeps a full history.
         </p>
         <div className="mt-4 flex justify-end gap-2">

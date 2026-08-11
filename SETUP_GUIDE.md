@@ -1,97 +1,194 @@
 # NegoLinks Mining & Mineral Resources ERP — Setup Guide
 
-Beginner-friendly, step-by-step deployment to **https://mining.negolinks.com** using the standard NegoLinks stack: Supabase → Git → Vercel → Cloudflare.
+Live at **https://mining.negolinks.com** · Stack: Supabase → Git → Vercel → Cloudflare
 
 ---
 
-## 1. What's in this package
+## PART A — Updating your existing live site (do this)
+
+You already have this project on Git, Supabase, Vercel and Cloudflare. So you are **not** setting anything up again — you are just replacing the files in your repo and letting Vercel rebuild. Follow these steps exactly.
+
+### Step 1 — Unzip the new version somewhere separate
+
+Unzip `negolinks-mining-erp.zip` into a folder like `Downloads/mining-erp-new`. **Do not unzip it on top of your repo yet.**
+
+### Step 2 — Open your existing project folder
+
+Open a terminal (Command Prompt, PowerShell, or Terminal) and go into the folder where your repo already lives:
+
+```bash
+cd path/to/your/mining-erp
+```
+
+Make sure you are on the main branch and fully up to date:
+
+```bash
+git checkout main
+git pull
+```
+
+### Step 3 — Make a safety branch (so nothing is ever lost)
+
+```bash
+git checkout -b branding-update
+```
+
+If anything goes wrong you can always run `git checkout main` and your live site is untouched.
+
+### Step 4 — Copy the new files over the old ones
+
+Copy these from the unzipped folder into your repo folder, replacing what's there:
 
 ```
-negolinks-mining-erp/
-├── src/                  React 19 + TypeScript application
-│   ├── modules/          Data-driven mining module registry (14 modules)
-│   ├── pages/            Dashboard, modules, settings, demo data, reports…
-│   ├── components/       Shadcn-style UI library + app layout
-│   └── lib/              Store, demo data engine, Supabase client, types
-├── supabase/schema.sql   Production database schema with RLS
-├── .env.example          Environment variable template
-├── index.html            App shell (fonts, PWA meta)
-└── SETUP_GUIDE.md        This guide
+src/            (whole folder — replace it)
+public/         (whole folder — contains the real logo + favicon)
+index.html
+tailwind.config.js
+package.json
+README.md
+SETUP_GUIDE.md
+supabase/schema.sql
 ```
 
-**Try it immediately (no setup):**
+**Do NOT copy or delete:** your `.env` file, your `.git` folder, or `node_modules`. Your `.env` keeps your Supabase keys and must stay exactly as it is.
+
+Windows tip: select the files in the new folder → Copy → paste into your repo folder → choose **Replace the files in the destination**.
+
+Mac/Linux one-liner (run from inside your repo folder, adjust the path):
+
+```bash
+cp -r ~/Downloads/mining-erp-new/{src,public,index.html,tailwind.config.js,package.json,README.md,SETUP_GUIDE.md,supabase} .
+```
+
+### Step 5 — Test it on your own computer first
+
 ```bash
 npm install
 npm run dev
 ```
-Open the printed URL, sign in with `superadmin@negolinks.com` / `demo1234`, then go to **Demo Data Management** and load a scenario. Every dashboard, chart, module and AI insight populates instantly.
+
+Open the address it prints (usually http://localhost:5173). You should see the splash screen with the real gold NegoLinks logo, then the dark amber mining login page. Sign in with `superadmin@negolinks.com` / `demo1234` and load a demo scenario to check the dashboards.
+
+Press `Ctrl + C` in the terminal to stop the preview when done.
+
+### Step 6 — Check the build passes before pushing
+
+```bash
+npm run build
+```
+
+If it ends with `✓ built in ...`, you are good. If it shows errors, stop here — do not push.
+
+### Step 7 — Commit the changes to Git
+
+```bash
+git add .
+git commit -m "Apply official NegoLinks branding: real logo, dark base, Mineral Amber accent"
+```
+
+`git add .` stages everything you changed. The commit message is just a note to yourself.
+
+### Step 8 — Push the branch to GitHub
+
+```bash
+git push -u origin branding-update
+```
+
+Vercel automatically builds this branch and gives you a **preview URL** (visible in your Vercel dashboard under Deployments). Open that preview link and confirm everything looks right on both desktop and phone.
+
+### Step 9 — Merge into main to go live
+
+Once the preview looks good:
+
+```bash
+git checkout main
+git merge branding-update
+git push
+```
+
+Vercel sees the push to `main` and redeploys **https://mining.negolinks.com** automatically. It usually takes 1–2 minutes.
+
+### Step 10 — Hard-refresh so you see the new version
+
+Your browser caches the old files. Force it to reload:
+- Windows: `Ctrl + Shift + R`
+- Mac: `Cmd + Shift + R`
+- Phone: close the tab completely and reopen the site
+
+### Step 11 — Clear the Cloudflare cache (if the old design still shows)
+
+Cloudflare dashboard → select `negolinks.com` → **Caching** → **Configuration** → **Purge Everything** → confirm. Wait about 30 seconds, then reload the site.
+
+### Step 12 — Tidy up
+
+```bash
+git branch -d branding-update
+git push origin --delete branding-update
+```
 
 ---
 
-## 2. Supabase (database & authentication)
+### If something goes wrong
 
-1. Go to https://supabase.com → **New project**. Name it `negolinks-mining`, choose a strong database password, pick the region closest to your users.
-2. When the project is ready, open **SQL Editor**, paste the entire contents of `supabase/schema.sql`, and click **Run**. This creates the multi-company tables, audit log, AI settings and Row Level Security policies.
-3. Open **Project Settings → API** and copy two values:
-   - **Project URL** (looks like `https://abcd1234.supabase.co`)
-   - **anon public key**
-4. In this project folder, copy `.env.example` to `.env` and paste those two values:
-   ```
-   VITE_SUPABASE_URL=https://abcd1234.supabase.co
-   VITE_SUPABASE_ANON_KEY=eyJhbGciOi…
-   ```
-5. In **Authentication → Providers**, keep Email enabled. Create your first real user in **Authentication → Users → Add user**, then insert a matching row in the `profiles` table with `role = 'super_admin'` and your organization's id from the `organizations` table.
+| Problem | Fix |
+|---|---|
+| Site shows an error after deploy | In Vercel → Deployments → click the previous working deployment → **Promote to Production**. Your site is instantly back. |
+| Local `npm run dev` fails | Delete the `node_modules` folder and `package-lock.json`, then run `npm install` again. |
+| Logo not showing | Confirm `public/negolinks-logo.png` and `src/assets/negolinks-logo.png` both exist in your repo. |
+| Login works locally but not live | Check Vercel → Settings → Environment Variables still has `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. |
+| Old design still showing | Repeat Step 10 and Step 11 — it's almost always cache. |
 
-> Demo accounts inside the app are for evaluation only. Production sign-in flows through Supabase Auth with the RLS policies in the schema.
+### Database note
 
-## 3. Git (version control)
+`supabase/schema.sql` is unchanged in structure for this update except the AI default provider value. **You do not need to re-run it.** If you want the new default recorded, run this single line in the Supabase SQL Editor:
 
+```sql
+update ai_settings set active_provider = 'groq' where active_provider = 'grok';
+```
+
+---
+
+## PART B — Fresh installation (only if deploying to a new environment)
+
+<details>
+<summary>Click to expand — for setting this ERP up somewhere new</summary>
+
+### Supabase
+1. https://supabase.com → **New project**. Name it `negolinks-mining`, set a strong database password, pick the closest region.
+2. **SQL Editor** → paste all of `supabase/schema.sql` → **Run**. This creates the multi-company tables, audit log, AI settings and Row Level Security policies.
+3. **Project Settings → API** → copy the **Project URL** and the **anon public key**.
+4. Copy `.env.example` to `.env` and paste both values in.
+5. **Authentication → Users → Add user** to create your first real account, then add a matching row in `profiles` with `role = 'super_admin'`.
+
+### Git
 ```bash
 git init
 git add .
-git commit -m "NegoLinks Mining ERP v1.0"
-```
-Create an empty repository on GitHub (e.g. `negolinks/mining-erp`), then:
-```bash
+git commit -m "NegoLinks Mining ERP"
 git remote add origin https://github.com/YOUR-ACCOUNT/mining-erp.git
 git push -u origin main
 ```
 
-## 4. Vercel (hosting)
+### Vercel
+1. https://vercel.com → **Add New → Project** → import the repository.
+2. Framework preset **Vite** (auto-detected); build `npm run build`, output `dist`.
+3. Add environment variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+4. **Deploy**, then **Settings → Domains** → add `mining.negolinks.com`.
 
-1. Go to https://vercel.com → **Add New → Project** → import your GitHub repository.
-2. Framework preset: **Vite** (auto-detected). Build command `npm run build`, output `dist` — both default correctly.
-3. Under **Environment Variables**, add:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-4. Click **Deploy**. In a minute you'll have a live `*.vercel.app` URL.
-5. In the Vercel project → **Settings → Domains**, add `mining.negolinks.com`.
+### Cloudflare
+DNS → Add record → **CNAME**, name `mining`, target `cname.vercel-dns.com`, proxy status **DNS only** (grey cloud).
 
-## 5. Cloudflare (DNS for negolinks.com)
-
-1. In the Cloudflare dashboard for `negolinks.com`, open **DNS → Records → Add record**.
-2. Add a **CNAME**:
-   - **Name:** `mining`
-   - **Target:** `cname.vercel-dns.com`
-   - **Proxy status:** DNS only (grey cloud) — Vercel manages TLS.
-3. Back in Vercel, the domain check turns green within a few minutes. Visit **https://mining.negolinks.com** — your login screen shows the NegoLinks brand with the *Mining & Mineral Resources ERP* subtitle, per the suite standard.
-
-## 6. First-run configuration
-
-Sign in as Super Admin, then:
-1. **Organization Settings** — set your organization name, registration, currency, timezone, tax and AI assistant name. Nothing is hardcoded; documents and screens pick these up everywhere.
-2. **AI Platform Management** — Groq Cloud is preselected as the suite default (get a key at https://console.groq.com — keys start with `gsk_`). Or switch to xAI (Grok), OpenAI, Gemini, Claude, DeepSeek, OpenRouter, Ollama, Azure OpenAI, AWS Bedrock or a custom OpenAI-compatible endpoint. End users never see which provider is active.
-3. **Demo Data Management** (Super Admin only) — pick a scenario from the Demo Scenario Library and click **Load demo data** for sales demonstrations and training. **Delete demo data** returns a clean production state; real data is never touched. All demo actions are audit-logged.
-
-## 7. Troubleshooting
-
-| Symptom | Fix |
-|---|---|
-| Blank page after deploy | Confirm both `VITE_…` environment variables are set in Vercel, then redeploy. |
-| Domain not connecting | Ensure the Cloudflare record is a CNAME to `cname.vercel-dns.com` with the grey cloud (DNS only). |
-| Sign-in fails in production | Create the user in Supabase Auth **and** add their `profiles` row with a role. |
-| Charts empty | Load a demo scenario, or start entering records in the modules. |
+</details>
 
 ---
 
-© Nego Links Systems Ltd. · NegoLinks Enterprise Suite · mining.negolinks.com
+## First-run configuration
+
+1. **Organization Settings** — set your organization name, registration, currency, timezone, tax and upload your logo. After sign-in the app shows *your* branding; NegoLinks stays in the footer.
+2. **AI Assistance** — Groq Cloud is preselected as the suite default. Get a key at https://console.groq.com (keys start with `gsk_`). You can switch to xAI Grok, OpenAI, Gemini, Claude, DeepSeek, OpenRouter, Ollama, Azure OpenAI, AWS Bedrock or any OpenAI-compatible endpoint. Users never see which provider is active.
+3. **Demo Data Management** (Super Admin only) — pick a scenario, load it for demos and training, delete it to return to a clean production state. Every action is audit-logged.
+
+---
+
+Powered by NegoLinks Enterprise Suite
+© 2026 Nego Links Systems Ltd. All rights reserved.

@@ -15,9 +15,9 @@ export default function DemoData() {
   if (user?.role !== 'super_admin') {
     return (
       <Card className="p-8 text-center">
-        <AlertTriangle className="mx-auto mb-3 text-brand-500" size={28} />
-        <h1 className="font-display text-lg font-bold text-ink-900 dark:text-ink-50">Super Admin access required</h1>
-        <p className="mt-1 text-sm text-ink-500 dark:text-ink-400">
+        <AlertTriangle className="mx-auto mb-3 text-accent-light" size={28} />
+        <h1 className="font-display text-lg font-bold text-white">Super Admin access required</h1>
+        <p className="mt-1 text-sm text-txt-secondary">
           Demo Data Management is restricted to the Super Admin role. Sign in as a Super Admin to load, regenerate or delete demonstration data.
         </p>
       </Card>
@@ -27,8 +27,8 @@ export default function DemoData() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink-900 dark:text-ink-50">Demo Data Management</h1>
-        <p className="text-sm text-ink-500 dark:text-ink-400">
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Demo Data Management</h1>
+        <p className="text-sm text-txt-secondary">
           For product demonstrations, training, evaluation, testing and sales presentations. Demo records are kept separate from real business data.
         </p>
       </div>
@@ -42,16 +42,16 @@ export default function DemoData() {
               onClick={() => setScenario(s.id)}
               className={`rounded-xl border p-4 text-left transition ${
                 scenario === s.id
-                  ? 'border-brand-500 bg-brand-500/5 ring-2 ring-brand-500/30'
-                  : 'border-ink-200 hover:border-ink-300 dark:border-ink-800 dark:hover:border-ink-600'
+                  ? 'border-accent bg-accent/10 ring-2 ring-accent/40'
+                  : 'border-line hover:border-line'
               }`}
             >
-              <p className="font-display text-sm font-bold text-ink-900 dark:text-ink-50">{s.name}</p>
-              <p className="mt-0.5 text-xs text-ink-500 dark:text-ink-400">{s.blurb}</p>
+              <p className="font-display text-sm font-bold text-white">{s.name}</p>
+              <p className="mt-0.5 text-xs text-txt-secondary">{s.blurb}</p>
             </button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2 border-t border-ink-100 px-4 py-4 dark:border-ink-800">
+        <div className="flex flex-wrap gap-2 border-t border-line px-4 py-4">
           <Button onClick={() => setConfirmLoad(true)}><Database size={15} /> Load demo data</Button>
           <Button variant="secondary" disabled={!demo} onClick={() => setConfirmReload(true)}><RefreshCcw size={15} /> Reload demo data</Button>
           <Button variant="danger" disabled={!demo} onClick={() => setConfirmDelete(true)}><Trash2 size={15} /> Delete demo data</Button>
@@ -60,7 +60,7 @@ export default function DemoData() {
 
       {demo && (
         <Card className="p-4 text-sm">
-          <p className="text-ink-700 dark:text-ink-200">
+          <p className="text-txt-secondary">
             <span className="font-bold">Currently loaded:</span> {demo.organization} —{' '}
             {SCENARIOS.find((s) => s.id === demo.scenario)?.name}. Every module, dashboard, chart, AI insight,
             notification and report is populated. All demo actions are recorded in the audit trail.
@@ -70,7 +70,7 @@ export default function DemoData() {
 
       {/* Load confirmation */}
       <Modal open={confirmLoad} title="Load demo data?" onClose={() => setConfirmLoad(false)}>
-        <p className="text-sm text-ink-600 dark:text-ink-300">
+        <p className="text-sm text-txt-secondary">
           Realistic demonstration data will be inserted across all modules: a fictional mining organization with
           branches, employees, suppliers, production orders, blasts, assays, stockpiles, financial transactions,
           reports, notifications, AI insights and dashboards. A persistent “Demo Mode” banner will be shown while
@@ -84,7 +84,7 @@ export default function DemoData() {
 
       {/* Reload confirmation */}
       <Modal open={confirmReload} title="Regenerate demo data?" onClose={() => setConfirmReload(false)}>
-        <p className="text-sm text-ink-600 dark:text-ink-300">
+        <p className="text-sm text-txt-secondary">
           A completely new demo dataset will be generated — different organization name, people, suppliers,
           production figures, charts and reports. The current demo records will be replaced.
         </p>
@@ -96,7 +96,7 @@ export default function DemoData() {
 
       {/* Delete confirmation */}
       <Modal open={confirmDelete} title="Delete all demo data?" onClose={() => setConfirmDelete(false)}>
-        <p className="text-sm text-ink-600 dark:text-ink-300">
+        <p className="text-sm text-txt-secondary">
           All demo data will be permanently removed. Real business data will remain untouched. This action cannot
           be undone. The workspace will return to a clean, production-ready state and the demo banner will disappear.
         </p>

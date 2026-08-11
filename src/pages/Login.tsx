@@ -3,6 +3,32 @@ import { useNavigate } from 'react-router-dom'
 import { Lock, Mail } from 'lucide-react'
 import { useApp, DEMO_ACCOUNTS } from '@/lib/store'
 import { Button, Input } from '@/components/ui'
+import { Logo, PRODUCT_NAME } from '@/components/Brand'
+
+/** Crystal formation — grows out of the strata, matching the Mining ERP hero concept. */
+function Crystals() {
+  return (
+    <svg viewBox="0 0 320 200" className="w-full max-w-sm" aria-hidden="true">
+      <defs>
+        <linearGradient id="cr1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#F5D67A" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#92400E" stopOpacity="0.85" />
+        </linearGradient>
+        <linearGradient id="cr2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#D97706" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#3a2109" stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      <g className="animate-crystal" style={{ transformOrigin: '160px 200px' }}>
+        <polygon points="120,190 138,96 160,124 150,190" fill="url(#cr1)" />
+        <polygon points="150,190 160,124 186,70 196,190" fill="url(#cr2)" />
+        <polygon points="196,190 186,70 214,118 220,190" fill="url(#cr1)" opacity="0.75" />
+        <polygon points="86,190 104,132 122,110 120,190" fill="url(#cr2)" opacity="0.65" />
+        <polygon points="220,190 214,118 238,148 244,190" fill="url(#cr2)" opacity="0.55" />
+      </g>
+    </svg>
+  )
+}
 
 export default function Login() {
   const login = useApp((s) => s.login)
@@ -18,81 +44,87 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen font-body">
-      {/* Left — brand panel with strata signature */}
-      <div className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-ink-950 p-10 text-white lg:flex">
-        <div className="strata-hero absolute inset-x-0 bottom-0 h-2/3" aria-hidden="true" />
+    <div className="flex min-h-screen bg-base font-body">
+      {/* Left hero — geological layers + crystal formation, amber earth tones */}
+      <div className="geo-strata relative hidden w-1/2 flex-col justify-between overflow-hidden p-10 lg:flex">
+        <div className="geo-noise absolute inset-0 opacity-50" aria-hidden="true" />
+        {[16, 34, 52, 70, 88].map((left, i) => (
+          <span
+            key={left}
+            className="absolute bottom-32 h-1.5 w-1.5 rounded-full bg-gold-light animate-ember"
+            style={{ left: `${left}%`, animationDelay: `${i * 1.1}s` }}
+            aria-hidden="true"
+          />
+        ))}
         <div className="relative z-10 flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-xl bg-white/10">
-            <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-              <path d="M7 22 L13 9 L17 17 L20 12 L25 22 Z" fill="#e3a834" />
-              <rect x="7" y="24" width="18" height="2.5" rx="1.25" fill="#d5dade" />
-            </svg>
-          </div>
+          <Logo size={52} />
           <div>
-            <p className="font-display text-2xl font-extrabold tracking-tight">NegoLinks</p>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">Enterprise Suite</p>
+            <p className="brand-gold font-display text-2xl font-extrabold tracking-tight">NegoLinks</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">Enterprise Suite</p>
           </div>
         </div>
-        <div className="relative z-10 max-w-md">
-          <h1 className="font-display text-4xl font-extrabold leading-tight">
-            From pit to <span className="text-brand-400">profit.</span>
+        <div className="relative z-10">
+          <h1 className="font-display text-4xl font-extrabold leading-tight text-white drop-shadow">
+            From pit to <span className="brand-gold">profit.</span>
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink-200">
-            Exploration, drill &amp; blast, haulage, processing, assay, HSE and finance — one
-            AI-powered platform for mines, quarries and mineral processors.
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">
+            Exploration, geology, drill &amp; blast, haulage, processing, assay, export, HSE and finance —
+            one AI-powered platform for mines, quarries and mineral processors.
           </p>
+          <div className="mt-6 flex justify-start"><Crystals /></div>
         </div>
-        <p className="relative z-10 text-xs text-ink-400">© Nego Links Systems Ltd. · mining.negolinks.com</p>
+        <p className="relative z-10 text-xs text-white/70">© {new Date().getFullYear()} Nego Links Systems Ltd. · mining.negolinks.com</p>
       </div>
 
-      {/* Right — sign in */}
-      <div className="flex w-full items-center justify-center bg-ink-50 p-6 lg:w-1/2">
-        <div className="w-full max-w-sm">
-          <div className="mb-8 text-center">
-            <p className="font-display text-3xl font-extrabold tracking-tight text-ink-900">NegoLinks</p>
-            <p className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
-              Mining &amp; Mineral Resources ERP
-            </p>
-          </div>
-          <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-sm">
-            <h2 className="font-display text-lg font-bold text-ink-900">Sign in</h2>
-            <p className="mb-4 text-sm text-ink-500">Use your organization account to continue.</p>
-            <form
-              className="space-y-3"
-              onSubmit={(e) => { e.preventDefault(); submit() }}
-            >
+      {/* Right — login card */}
+      <div className="relative flex w-full items-center justify-center overflow-hidden p-6 lg:w-1/2">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(70% 50% at 50% 30%, rgba(180,83,9,0.14), transparent 70%)' }}
+          aria-hidden="true"
+        />
+        <div className="relative z-10 w-full max-w-sm animate-fadeup">
+          <div className="glass rounded-[20px] p-6">
+            <div className="mb-5 flex flex-col items-center text-center">
+              <Logo size={64} className="lg:hidden" />
+              <p className="brand-gold mt-2 font-display text-3xl font-extrabold tracking-tight">NegoLinks</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white">{PRODUCT_NAME}</p>
+              <p className="mt-1.5 text-xs text-txt-secondary">Enterprise AI-Powered Business Management Platform</p>
+            </div>
+            <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); submit() }}>
               <div className="relative">
-                <Mail size={15} className="pointer-events-none absolute left-3 top-[38px] text-ink-400" />
+                <Mail size={15} className="pointer-events-none absolute left-3 top-[38px] text-txt-muted" />
                 <div className="[&_input]:pl-9">
                   <Input label="Email" value={email} onChange={setEmail} type="email" placeholder="you@company.com" required />
                 </div>
               </div>
               <div className="relative">
-                <Lock size={15} className="pointer-events-none absolute left-3 top-[38px] text-ink-400" />
+                <Lock size={15} className="pointer-events-none absolute left-3 top-[38px] text-txt-muted" />
                 <div className="[&_input]:pl-9">
                   <Input label="Password" value={password} onChange={setPassword} type="password" placeholder="••••••••" required />
                 </div>
               </div>
-              {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-              <Button type="submit" className="w-full justify-center">Sign in</Button>
+              {error && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger ring-1 ring-danger/25">{error}</p>}
+              <Button type="submit" className="w-full justify-center">Sign In</Button>
             </form>
           </div>
-          <div className="mt-4 rounded-xl border border-dashed border-ink-300 bg-white/60 p-4 text-xs text-ink-600">
-            <p className="mb-1.5 font-bold uppercase tracking-wide text-ink-500">Evaluation accounts</p>
+
+          <div className="mt-4 rounded-xl border border-dashed border-line bg-card/60 p-4 text-xs text-txt-secondary">
+            <p className="mb-1.5 font-bold uppercase tracking-wide text-txt-muted">Evaluation accounts</p>
             {DEMO_ACCOUNTS.map((a) => (
               <button
                 key={a.id}
-                className="block w-full rounded-md px-2 py-1 text-left hover:bg-ink-100"
+                className="block w-full rounded-md px-2 py-1 text-left transition hover:bg-accent/10 hover:text-white"
                 onClick={() => { setEmail(a.email); setPassword(a.password) }}
               >
-                <span className="font-semibold">{a.email}</span> · {a.password} · <span className="capitalize">{a.role.replace('_', ' ')}</span>
+                <span className="font-semibold text-white">{a.email}</span> · {a.password} · <span className="capitalize">{a.role.replace('_', ' ')}</span>
               </button>
             ))}
-            <p className="mt-2 text-[11px] text-ink-400">
+            <p className="mt-2 text-[11px] text-txt-muted">
               In production this screen authenticates through Supabase with MFA-ready policies.
             </p>
           </div>
+          <p className="mt-4 text-center text-[11px] text-txt-muted">Powered by NegoLinks Enterprise Suite</p>
         </div>
       </div>
     </div>

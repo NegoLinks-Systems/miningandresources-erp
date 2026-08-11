@@ -3,48 +3,84 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light dark;
+  /* Fixed NegoLinks brand constants */
+  --bg-primary: #080810;
+  --bg-surface: #0E0E1C;
+  --bg-card: #131325;
+  --bg-border: #1C1C34;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0B8;
+  --text-muted: #5A5A78;
+
+  /* Mining ERP product identity — Mineral Amber */
+  --accent-primary: #B45309;
+  --accent-light: #D97706;
+  --accent-deep: #92400E;
+  --accent-glow: rgba(180, 83, 9, 0.15);
+  --accent-border: rgba(180, 83, 9, 0.3);
+
+  color-scheme: dark;
 }
+
+html, body, #root { min-height: 100%; }
 
 body {
-  @apply antialiased;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  @apply font-body antialiased;
 }
 
-/* Signature: earth-strata motif — layered mineral bands */
-.strata-bar {
-  height: 5px;
-  background: linear-gradient(
-    to right,
-    #e3a834 0 22%,
-    #9f4c16 22% 44%,
-    #6b3217 44% 66%,
-    #47505c 66% 84%,
-    #8a97a3 84% 100%
-  );
+/* NegoLinks gold gradient wordmark — never recolored per product */
+.brand-gold {
+  background: linear-gradient(135deg, #F5D67A 0%, #D4AF37 45%, #A8860A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.strata-hero {
+/* KPI values use the product accent gradient, not gold */
+.accent-value {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass {
+  background: rgba(19, 19, 37, 0.90);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--accent-border);
+}
+
+/* Mining hero: geological strata layers with amber ember glow */
+.geo-strata {
   background:
-    linear-gradient(178deg,
-      transparent 0 34%,
-      #3d180933 34% 46%,
-      #6b321755 46% 58%,
-      #9f4c1677 58% 70%,
-      #d98b1f99 70% 82%,
-      #e3a834cc 82% 100%);
-  mask-image: linear-gradient(to bottom, transparent, black 30%);
+    radial-gradient(120% 60% at 20% 0%, rgba(217, 119, 6, 0.18), transparent 60%),
+    linear-gradient(180deg,
+      #080810 0 28%,
+      #14100e 28% 42%,
+      #241608 42% 55%,
+      #3a2109 55% 68%,
+      #5c3410 68% 80%,
+      #92400E 80% 90%,
+      #B45309 90% 100%);
 }
 
-.strata-chip {
-  width: 56px;
-  height: 10px;
-  border-radius: 999px;
-  background: linear-gradient(to right, #e3a834, #9f4c16, #47505c);
+.geo-noise {
+  background-image:
+    repeating-linear-gradient(97deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-8deg, rgba(0,0,0,0.25) 0 3px, transparent 3px 11px);
 }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #1C1C34; border-radius: 8px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
