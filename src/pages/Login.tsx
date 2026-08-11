@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lock, Mail } from 'lucide-react'
-import { useApp, DEMO_ACCOUNTS } from '@/lib/store'
+import { useApp, DEMO_ACCOUNTS, supabaseConfigured } from '@/lib/store'
 import { Button, Input } from '@/components/ui'
 import { Logo, PRODUCT_NAME } from '@/components/Brand'
 
@@ -36,11 +36,20 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
 
-  const submit = () => {
-    const err = login(email, password)
-    if (err) setError(err)
-    else navigate('/app')
+  const submit = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      const err = await login(email, password)
+      if (err) setError(err)
+      else navigate('/app')
+    } catch {
+      setError('Could not reach the authentication service. Check your connection and try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -105,10 +114,11 @@ export default function Login() {
                 </div>
               </div>
               {error && <p className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger ring-1 ring-danger/25">{error}</p>}
-              <Button type="submit" className="w-full justify-center">Sign In</Button>
+              <Button type="submit" disabled={busy} className="w-full justify-center">{busy ? 'Signing in…' : 'Sign In'}</Button>
             </form>
           </div>
 
+          {!supabaseConfigured && DEMO_ACCOUNTS.length > 0 && (
           <div className="mt-4 rounded-xl border border-dashed border-line bg-card/60 p-4 text-xs text-txt-secondary">
             <p className="mb-1.5 font-bold uppercase tracking-wide text-txt-muted">Evaluation accounts</p>
             {DEMO_ACCOUNTS.map((a) => (
@@ -121,9 +131,10 @@ export default function Login() {
               </button>
             ))}
             <p className="mt-2 text-[11px] text-txt-muted">
-              In production this screen authenticates through Supabase with MFA-ready policies.
+              Evaluation mode — Supabase is not configured. Add your keys to .env to switch to real authentication.
             </p>
           </div>
+          )}
           <p className="mt-4 text-center text-[11px] text-txt-muted">Powered by NegoLinks Enterprise Suite</p>
         </div>
       </div>

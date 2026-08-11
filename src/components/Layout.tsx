@@ -140,7 +140,7 @@ export default function Layout() {
                 )}
               </div>
               <button
-                onClick={() => { logout(); navigate('/') }}
+                onClick={async () => { await logout(); navigate('/') }}
                 className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-txt-secondary transition hover:bg-white/[0.05] hover:text-white"
               >
                 <LogOut size={16} /> <span className="hidden sm:inline">Sign out</span>

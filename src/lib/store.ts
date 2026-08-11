@@ -1,9 +1,10 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type {
-  AISettings, AuditEntry, DemoBundle, DemoScenario, OrgSettings, Record_, User,
+  AISettings, AuditEntry, DemoBundle, DemoScenario, OrgSettings, Record_, Role, User,
 } from './types'
 import { generateDemoBundle } from './demoData'
+import { supabase, supabaseConfigured } from './supabase'
 
 // ---------------------------------------------------------------------------
 // Application store. Persists to localStorage in this package; the Supabase
@@ -61,13 +62,12 @@ interface AppState {
   ai: AISettings
   demo: DemoBundle | null
   audit: AuditEntry[]
-  dark: boolean
 
-  login: (email: string, password: string) => string | null
-  logout: () => void
+  login: (email: string, password: string) => Promise<string | null>
+  logout: () => Promise<void>
+  restoreSession: () => Promise<void>
   setOrg: (patch: Partial<OrgSettings>) => void
   setAI: (ai: AISettings) => void
-  toggleDark: () => void
 
   loadDemo: (scenario: DemoScenario) => void
   reloadDemo: () => void
@@ -95,20 +95,76 @@ export const useApp = create<AppState>()(
       ai: DEFAULT_AI,
       demo: null,
       audit: [],
-      dark: false,
 
-      login: (email, password) => {
-        const found = DEMO_USERS.find(
-          (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.password === password,
-        )
+      login: async (email, password) => {
+        const addr = email.trim().toLowerCase()
+
+        // Production path — authenticate against Supabase Auth.
+        if (supabaseConfigured && supabase) {
+          const { data, error } = await supabase.auth.signInWithPassword({ email: addr, password })
+          if (error || !data.user) {
+            return error?.message ?? 'Email or password is incorrect.'
+          }
+          const { data: profile, error: profileError } = await supabase
+            .from('profiles')
+            .select('full_name, role, organization_id')
+            .eq('id', data.user.id)
+            .maybeSingle()
+
+          if (profileError) {
+            await supabase.auth.signOut()
+            return 'Signed in, but your user profile could not be read. Ask a Super Admin to check your profiles row.'
+          }
+          if (!profile) {
+            await supabase.auth.signOut()
+            return 'This account has no profile yet. A Super Admin must add a row in the profiles table with your role.'
+          }
+
+          const user: User = {
+            id: data.user.id,
+            name: (profile.full_name as string) || addr,
+            email: addr,
+            role: (profile.role as Role) ?? 'viewer',
+          }
+          set((s) => ({ user, audit: [entry(user.name, 'Sign in', `${user.email} signed in`), ...s.audit] }))
+          return null
+        }
+
+        // Evaluation path — local demo accounts, used only when Supabase is not configured.
+        const found = DEMO_USERS.find((u) => u.email.toLowerCase() === addr && u.password === password)
         if (!found) return 'Email or password is incorrect. Try the demo accounts listed below.'
         const { password: _pw, ...user } = found
         set((s) => ({ user, audit: [entry(user.name, 'Sign in', `${user.email} signed in`), ...s.audit] }))
         return null
       },
 
-      logout: () => {
+      /** Re-validate a persisted session on boot so a stale login cannot linger. */
+      restoreSession: async () => {
+        if (!supabaseConfigured || !supabase) return
+        const { data } = await supabase.auth.getSession()
+        if (!data.session) {
+          if (get().user) set({ user: null })
+          return
+        }
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('full_name, role')
+          .eq('id', data.session.user.id)
+          .maybeSingle()
+        if (!profile) { set({ user: null }); return }
+        set({
+          user: {
+            id: data.session.user.id,
+            name: (profile.full_name as string) || (data.session.user.email ?? ''),
+            email: data.session.user.email ?? '',
+            role: (profile.role as Role) ?? 'viewer',
+          },
+        })
+      },
+
+      logout: async () => {
         const u = get().user
+        if (supabaseConfigured && supabase) await supabase.auth.signOut()
         set((s) => ({
           user: null,
           audit: u ? [entry(u.name, 'Sign out', `${u.email} signed out`), ...s.audit] : s.audit,
@@ -128,8 +184,6 @@ export const useApp = create<AppState>()(
           audit: [entry(s.user?.name ?? 'System', 'AI platform settings updated', `Active provider: ${ai.providers.find((p) => p.id === ai.activeProviderId)?.name ?? ai.activeProviderId}`), ...s.audit],
         }))
       },
-
-      toggleDark: () => set((s) => ({ dark: !s.dark })),
 
       loadDemo: (scenario) => {
         const bundle = generateDemoBundle(scenario)
@@ -197,4 +251,10 @@ export const useApp = create<AppState>()(
   ),
 )
 
-export const DEMO_ACCOUNTS = DEMO_USERS.map(({ password, ...u }) => ({ ...u, password }))
+// Demo credentials are only ever surfaced when Supabase is not configured,
+// so they never appear on a production deployment.
+export const DEMO_ACCOUNTS = supabaseConfigured
+  ? []
+  : DEMO_USERS.map(({ password, ...u }) => ({ ...u, password }))
+
+export { supabaseConfigured }

@@ -17,10 +17,13 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const [booting, setBooting] = useState(true)
+  const restoreSession = useApp((s) => s.restoreSession)
+
   useEffect(() => {
-    const t = setTimeout(() => setBooting(false), 2200)
-    return () => clearTimeout(t)
-  }, [])
+    // Validate any persisted session against Supabase while the splash shows.
+    const minimum = new Promise((r) => setTimeout(r, 2000))
+    Promise.all([restoreSession(), minimum]).finally(() => setBooting(false))
+  }, [restoreSession])
 
   if (booting) return <Splash />
 
