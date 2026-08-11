@@ -64,7 +64,7 @@ export default function ModulePage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">{mod.name}</h1>
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">{mod.name}</h1>
           <p className="text-sm text-txt-secondary">{mod.description}</p>
         </div>
         {canWrite && demo && (
@@ -111,12 +111,12 @@ export default function ModulePage() {
                   {rows.map((r) => (
                     <tr key={r.id} className="border-b border-line last:border-0 hover:bg-accent/10">
                       {tableFields.map((f) => (
-                        <td key={f.key} className="px-4 py-2.5 text-white">{cellValue(f, r[f.key], org.currencySymbol)}</td>
+                        <td key={f.key} className="px-4 py-2.5 text-txt">{cellValue(f, r[f.key], org.currencySymbol)}</td>
                       ))}
                       {canWrite && (
                         <td className="px-4 py-2.5">
                           <div className="flex justify-end gap-1">
-                            <button onClick={() => startEdit(r)} aria-label="Edit" className="rounded-md p-1.5 text-txt-secondary hover:bg-line hover:text-white"><Pencil size={14} /></button>
+                            <button onClick={() => startEdit(r)} aria-label="Edit" className="rounded-md p-1.5 text-txt-secondary hover:bg-line hover:text-txt"><Pencil size={14} /></button>
                             <button onClick={() => setConfirmDelete(r)} aria-label="Delete" className="rounded-md p-1.5 text-txt-secondary hover:bg-danger/10 hover:text-danger"><Trash2 size={14} /></button>
                           </div>
                         </td>

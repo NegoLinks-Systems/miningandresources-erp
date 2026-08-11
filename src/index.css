@@ -2,37 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Fixed NegoLinks brand constants */
-  --bg-primary: #080810;
-  --bg-surface: #0E0E1C;
-  --bg-card: #131325;
-  --bg-border: #1C1C34;
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0A0B8;
-  --text-muted: #5A5A78;
+/* ---------------------------------------------------------------------------
+   NegoLinks palette. Values are raw RGB channels so Tailwind opacity modifiers
+   (bg-accent/15, border-line/50 …) keep working. Dark is the brand default;
+   .light overrides the surfaces only — the accent identity never changes.
+   --------------------------------------------------------------------------- */
+:root,
+html.dark {
+  --c-base: 8 8 16;              /* #080810 */
+  --c-surface: 14 14 28;         /* #0E0E1C */
+  --c-card: 19 19 37;            /* #131325 */
+  --c-line: 28 28 52;            /* #1C1C34 */
+  --c-txt: 255 255 255;
+  --c-txt-secondary: 160 160 184;/* #A0A0B8 */
+  --c-txt-muted: 90 90 120;      /* #5A5A78 */
 
-  /* Mining ERP product identity — Mineral Amber */
-  --accent-primary: #B45309;
-  --accent-light: #D97706;
-  --accent-deep: #92400E;
-  --accent-glow: rgba(180, 83, 9, 0.15);
-  --accent-border: rgba(180, 83, 9, 0.3);
+  /* Mining ERP identity — Mineral Amber */
+  --c-accent: 180 83 9;          /* #B45309 */
+  --c-accent-light: 217 119 6;   /* #D97706 */
+  --c-accent-deep: 146 64 14;    /* #92400E */
 
+  --shadow-glass: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --glass-bg: rgba(19, 19, 37, 0.90);
   color-scheme: dark;
+}
+
+html.light {
+  --c-base: 246 247 249;
+  --c-surface: 255 255 255;
+  --c-card: 255 255 255;
+  --c-line: 226 232 240;
+  --c-txt: 15 23 42;
+  --c-txt-secondary: 71 85 105;
+  --c-txt-muted: 148 163 184;
+
+  /* Deepened one step so the amber keeps AA contrast on white */
+  --c-accent: 154 52 18;
+  --c-accent-light: 180 83 9;
+  --c-accent-deep: 124 45 18;
+
+  --shadow-glass: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  color-scheme: light;
 }
 
 html, body, #root { min-height: 100%; }
 
 body {
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: rgb(var(--c-base));
+  color: rgb(var(--c-txt));
   @apply font-body antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* NegoLinks gold gradient wordmark — never recolored per product */
+/* NegoLinks gold gradient wordmark — identical in both themes, never recoloured */
 .brand-gold {
   background: linear-gradient(135deg, #F5D67A 0%, #D4AF37 45%, #A8860A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html.light .brand-gold {
+  background: linear-gradient(135deg, #C79A20 0%, #A8860A 55%, #7A5F06 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -40,31 +71,26 @@ body {
 
 /* KPI values use the product accent gradient, not gold */
 .accent-value {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-light));
+  background: linear-gradient(135deg, rgb(var(--c-accent)), rgb(var(--c-accent-light)));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .glass {
-  background: rgba(19, 19, 37, 0.90);
+  background: var(--glass-bg);
   backdrop-filter: blur(24px);
-  border: 1px solid var(--accent-border);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 var(--accent-border);
+  border: 1px solid rgb(var(--c-accent) / 0.3);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 rgb(var(--c-accent) / 0.25);
 }
 
-/* Mining hero: geological strata layers with amber ember glow */
+/* Login hero and splash stay dark in both themes — they are brand moments */
 .geo-strata {
   background:
     radial-gradient(120% 60% at 20% 0%, rgba(217, 119, 6, 0.18), transparent 60%),
     linear-gradient(180deg,
-      #080810 0 28%,
-      #14100e 28% 42%,
-      #241608 42% 55%,
-      #3a2109 55% 68%,
-      #5c3410 68% 80%,
-      #92400E 80% 90%,
-      #B45309 90% 100%);
+      #080810 0 28%, #14100e 28% 42%, #241608 42% 55%,
+      #3a2109 55% 68%, #5c3410 68% 80%, #92400E 80% 90%, #B45309 90% 100%);
 }
 
 .geo-noise {
@@ -74,7 +100,7 @@ body {
 }
 
 .scrollbar-thin::-webkit-scrollbar { width: 8px; }
-.scrollbar-thin::-webkit-scrollbar-thumb { background: #1C1C34; border-radius: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 8px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 
 @media (prefers-reduced-motion: reduce) {

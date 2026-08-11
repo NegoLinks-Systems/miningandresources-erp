@@ -18,6 +18,13 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 export default function App() {
   const [booting, setBooting] = useState(true)
   const restoreSession = useApp((s) => s.restoreSession)
+  const theme = useApp((s) => s.theme)
+
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.remove('light', 'dark')
+    root.classList.add(theme)
+  }, [theme])
 
   useEffect(() => {
     // Validate any persisted session against Supabase while the splash shows.

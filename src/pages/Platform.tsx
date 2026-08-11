@@ -19,7 +19,7 @@ export function OrganizationSettings() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Organization Settings</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Organization Settings</h1>
         <p className="text-sm text-txt-secondary">Branding and defaults used across screens, documents and reports. Nothing is hardcoded.</p>
       </div>
 
@@ -46,7 +46,7 @@ export function OrganizationSettings() {
                   reader.onload = () => setForm((s2) => ({ ...s2, logoDataUrl: String(reader.result) }))
                   reader.readAsDataURL(file)
                 }}
-                className="block w-full text-xs text-txt-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-3 file:py-2 file:text-xs file:font-bold file:text-white"
+                className="block w-full text-xs text-txt-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-accent file:px-3 file:py-2 file:text-xs file:font-bold file:text-txt"
               />
             </div>
             <span className="mt-1 block text-xs text-txt-muted">Shown across the app after sign-in and on generated documents. The NegoLinks mark remains in the footer.</span>
@@ -92,7 +92,7 @@ export function AIPlatform() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">AI Assistance</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">AI Assistance</h1>
         <p className="text-sm text-txt-secondary">
           Configure the AI engines behind insights, forecasts and document generation. The active provider is never exposed to end users — they only see your assistant’s name.
         </p>
@@ -148,7 +148,7 @@ export function AuditTrail() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Audit Trail</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Audit Trail</h1>
         <p className="text-sm text-txt-secondary">Every sign-in, settings change, record change and demo-data action, in order.</p>
       </div>
       <Card>
@@ -160,7 +160,7 @@ export function AuditTrail() {
               <li key={a.id} className="flex items-start gap-3 px-4 py-3">
                 <ScrollText size={15} className="mt-0.5 shrink-0 text-accent-light" />
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-white">{a.action}</p>
+                  <p className="text-sm font-semibold text-txt">{a.action}</p>
                   <p className="truncate text-sm text-txt-secondary">{a.detail}</p>
                   <p className="text-xs text-txt-muted">{a.actor} · {a.at}</p>
                 </div>
@@ -191,7 +191,7 @@ export function Reports() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Reports &amp; Documents</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Reports &amp; Documents</h1>
         <p className="text-sm text-txt-secondary">
           Professional PDF, DOCX and XLSX documents generated with your organization identity ({org.name === 'Your Organization Name' ? 'set your name in Organization Settings' : org.name}).
         </p>
@@ -203,7 +203,7 @@ export function Reports() {
               {r.fmt === 'XLSX' ? <FileSpreadsheet size={17} className="text-ok" /> : <FileText size={17} className="text-accent-light" />}
               <span className="rounded bg-line px-1.5 py-0.5 text-[10px] font-bold text-txt-secondary">{r.fmt}</span>
             </div>
-            <h3 className="font-display text-sm font-bold text-white">{r.name}</h3>
+            <h3 className="font-display text-sm font-bold text-txt">{r.name}</h3>
             <p className="mt-1 flex-1 text-sm text-txt-secondary">{r.desc}</p>
             <Button
               variant="secondary"
@@ -239,7 +239,7 @@ export function CommunicationCenter() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Communication Center</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Communication Center</h1>
         <p className="text-sm text-txt-secondary">Send notifications to teams, suppliers and contractors. Provider credentials are configured per organization at deployment.</p>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
@@ -250,7 +250,7 @@ export function CommunicationCenter() {
             className={`rounded-xl border p-4 text-left transition ${channel === c.id ? 'border-accent bg-accent/10 ring-2 ring-accent/40' : 'border-line hover:border-line'}`}
           >
             <c.icon size={18} className="mb-2 text-accent-light" />
-            <p className="font-display text-sm font-bold text-white">{c.name}</p>
+            <p className="font-display text-sm font-bold text-txt">{c.name}</p>
             <p className="mt-0.5 text-xs text-txt-secondary">{c.detail}</p>
           </button>
         ))}
@@ -273,7 +273,7 @@ export function CommunicationCenter() {
               onChange={(e) => setMessage(e.target.value)}
               rows={4}
               required
-              className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-white focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
+              className="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-txt focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/40"
               placeholder="Shift change briefing, blast notification, PO approval…"
             />
           </label>

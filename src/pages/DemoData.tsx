@@ -16,7 +16,7 @@ export default function DemoData() {
     return (
       <Card className="p-8 text-center">
         <AlertTriangle className="mx-auto mb-3 text-accent-light" size={28} />
-        <h1 className="font-display text-lg font-bold text-white">Super Admin access required</h1>
+        <h1 className="font-display text-lg font-bold text-txt">Super Admin access required</h1>
         <p className="mt-1 text-sm text-txt-secondary">
           Demo Data Management is restricted to the Super Admin role. Sign in as a Super Admin to load, regenerate or delete demonstration data.
         </p>
@@ -27,7 +27,7 @@ export default function DemoData() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Demo Data Management</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Demo Data Management</h1>
         <p className="text-sm text-txt-secondary">
           For product demonstrations, training, evaluation, testing and sales presentations. Demo records are kept separate from real business data.
         </p>
@@ -46,7 +46,7 @@ export default function DemoData() {
                   : 'border-line hover:border-line'
               }`}
             >
-              <p className="font-display text-sm font-bold text-white">{s.name}</p>
+              <p className="font-display text-sm font-bold text-txt">{s.name}</p>
               <p className="mt-0.5 text-xs text-txt-secondary">{s.blurb}</p>
             </button>
           ))}

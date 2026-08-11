@@ -21,7 +21,7 @@ function ChartTip({ active, payload, label }: { active?: boolean; payload?: { na
   if (!active || !payload?.length) return null
   return (
     <div className="rounded-lg border border-line bg-card px-3 py-2 text-xs shadow-lg">
-      <p className="mb-1 font-bold text-white">{label}</p>
+      <p className="mb-1 font-bold text-txt">{label}</p>
       {payload.map((p) => (
         <p key={p.name} style={{ color: p.color }} className="font-medium">
           {p.name}: {typeof p.value === 'number' ? compact(p.value) : p.value}
@@ -32,6 +32,9 @@ function ChartTip({ active, payload, label }: { active?: boolean; payload?: { na
 }
 
 export default function Dashboard() {
+  const theme = useApp((s) => s.theme)
+  const grid = theme === 'dark' ? '#1C1C34' : '#E2E8F0'
+  const axis = theme === 'dark' ? '#A0A0B8' : '#475569'
   const demo = useApp((s) => s.demo)
   const user = useApp((s) => s.user)
   const org = useApp((s) => s.org)
@@ -61,7 +64,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Executive Dashboard</h1>
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-txt">Executive Dashboard</h1>
         <p className="text-sm text-txt-secondary">{demo.organization} · live operational picture across all sites</p>
       </div>
 
@@ -92,9 +95,9 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor={SLATE} stopOpacity={0.03} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1C1C34" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
-                <YAxis tickFormatter={(v) => compact(v)} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={48} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: axis }} tickLine={false} axisLine={false} />
+                <YAxis tickFormatter={(v) => compact(v)} tick={{ fontSize: 11, fill: axis }} tickLine={false} axisLine={false} width={48} />
                 <Tooltip content={<ChartTip />} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Area type="monotone" dataKey="Waste (t)" stroke={SLATE} fill="url(#waste)" strokeWidth={2} />
@@ -109,10 +112,10 @@ export default function Dashboard() {
           <div className="h-72 px-2 py-3">
             <ResponsiveContainer>
               <ComposedChart data={demo.gradeSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1C1C34" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-                <YAxis yAxisId="g" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={30} />
-                <YAxis yAxisId="r" orientation="right" domain={[70, 100]} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={34} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} />
+                <YAxis yAxisId="g" tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} width={30} />
+                <YAxis yAxisId="r" orientation="right" domain={[70, 100]} tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} width={34} />
                 <Tooltip content={<ChartTip />} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar yAxisId="g" dataKey="Head grade (g/t)" fill={AMBER} radius={[4, 4, 0, 0]} />
@@ -136,9 +139,9 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor={GREEN} stopOpacity={0.03} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1C1C34" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-                <YAxis tickFormatter={(v) => compact(v)} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={44} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} />
+                <YAxis tickFormatter={(v) => compact(v)} tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} width={44} />
                 <Tooltip content={<ChartTip />} />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Area type="monotone" dataKey="Revenue" stroke={GREEN} fill="url(#rev)" strokeWidth={2.5} />
@@ -153,9 +156,9 @@ export default function Dashboard() {
           <div className="h-64 px-2 py-3">
             <ResponsiveContainer>
               <BarChart data={demo.stockpileSeries} layout="vertical" margin={{ left: 8 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1C1C34" horizontal={false} />
-                <XAxis type="number" tickFormatter={(v) => compact(v)} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} />
-                <YAxis type="category" dataKey="label" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={92} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} horizontal={false} />
+                <XAxis type="number" tickFormatter={(v) => compact(v)} tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} />
+                <YAxis type="category" dataKey="label" tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} width={92} />
                 <Tooltip content={<ChartTip />} />
                 <Bar dataKey="Tonnes" radius={[0, 4, 4, 0]}>
                   {demo.stockpileSeries.map((_, i) => (
@@ -172,9 +175,9 @@ export default function Dashboard() {
           <div className="h-64 px-2 py-3">
             <ResponsiveContainer>
               <BarChart data={demo.fleetSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1C1C34" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} interval={0} angle={-18} height={48} textAnchor="end" />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={30} />
+                <CartesianGrid strokeDasharray="3 3" stroke={grid} vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} interval={0} angle={-18} height={48} textAnchor="end" />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: axis }} tickLine={false} axisLine={false} width={30} />
                 <Tooltip content={<ChartTip />} />
                 <Bar dataKey="Utilization (%)" fill={ACCENT} radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -193,7 +196,7 @@ export default function Dashboard() {
         <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">
           {demo.insights.map((ins) => (
             <div key={ins.id} className="rounded-xl border border-line bg-card/60 p-4">
-              <p className="mb-1 flex items-center gap-1.5 text-sm font-bold text-white">
+              <p className="mb-1 flex items-center gap-1.5 text-sm font-bold text-txt">
                 <TrendingUp size={14} className="text-accent-light" /> {ins.title}
               </p>
               <p className="text-sm leading-relaxed text-txt-secondary">{ins.body}</p>

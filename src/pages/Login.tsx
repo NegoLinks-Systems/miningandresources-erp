@@ -76,13 +76,13 @@ export default function Login() {
           <h1 className="font-display text-4xl font-extrabold leading-tight text-white drop-shadow">
             From pit to <span className="brand-gold">profit.</span>
           </h1>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85">
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-txt/85">
             Exploration, geology, drill &amp; blast, haulage, processing, assay, export, HSE and finance —
             one AI-powered platform for mines, quarries and mineral processors.
           </p>
           <div className="mt-6 flex justify-start"><Crystals /></div>
         </div>
-        <p className="relative z-10 text-xs text-white/70">© {new Date().getFullYear()} Nego Links Systems Ltd. · mining.negolinks.com</p>
+        <p className="relative z-10 text-xs text-txt/70">© {new Date().getFullYear()} Nego Links Systems Ltd. · mining.negolinks.com</p>
       </div>
 
       {/* Right — login card */}
@@ -97,7 +97,7 @@ export default function Login() {
             <div className="mb-5 flex flex-col items-center text-center">
               <Logo size={64} className="lg:hidden" />
               <p className="brand-gold mt-2 font-display text-3xl font-extrabold tracking-tight">NegoLinks</p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-white">{PRODUCT_NAME}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-txt">{PRODUCT_NAME}</p>
               <p className="mt-1.5 text-xs text-txt-secondary">Enterprise AI-Powered Business Management Platform</p>
             </div>
             <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); submit() }}>
@@ -124,10 +124,10 @@ export default function Login() {
             {DEMO_ACCOUNTS.map((a) => (
               <button
                 key={a.id}
-                className="block w-full rounded-md px-2 py-1 text-left transition hover:bg-accent/10 hover:text-white"
+                className="block w-full rounded-md px-2 py-1 text-left transition hover:bg-accent/10 hover:text-txt"
                 onClick={() => { setEmail(a.email); setPassword(a.password) }}
               >
-                <span className="font-semibold text-white">{a.email}</span> · {a.password} · <span className="capitalize">{a.role.replace('_', ' ')}</span>
+                <span className="font-semibold text-txt">{a.email}</span> · {a.password} · <span className="capitalize">{a.role.replace('_', ' ')}</span>
               </button>
             ))}
             <p className="mt-2 text-[11px] text-txt-muted">

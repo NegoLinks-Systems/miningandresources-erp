@@ -26,7 +26,7 @@ export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   return (
     <div className="leading-tight">
       <p className={`brand-gold font-display font-extrabold tracking-tight ${cls}`}>NegoLinks</p>
-      <p className={`font-semibold uppercase tracking-[0.18em] text-white ${sub}`}>{PRODUCT_NAME}</p>
+      <p className={`font-semibold uppercase tracking-[0.18em] text-txt ${sub}`}>{PRODUCT_NAME}</p>
     </div>
   )
 }
@@ -43,7 +43,7 @@ export function OrgMark() {
         <Logo size={36} />
       )}
       <div className="min-w-0 leading-tight">
-        <p className="truncate font-display text-sm font-bold text-white">
+        <p className="truncate font-display text-sm font-bold text-txt">
           {named ? org.name : 'NegoLinks'}
         </p>
         <p className="truncate text-[10px] font-semibold uppercase tracking-widest text-accent-light">
@@ -66,7 +66,7 @@ export function Footer() {
 /** Splash screen — industrial mood: dark with amber ember glow and drifting sparks. */
 export function Splash() {
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-base">
+    <div className="fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-[#080810]">
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(180,83,9,0.22), transparent 70%)' }}
@@ -87,8 +87,8 @@ export function Splash() {
         <p className="mt-1 font-display text-sm font-semibold uppercase tracking-[0.22em] text-white">
           {PRODUCT_NAME}
         </p>
-        <p className="mt-6 text-sm text-txt-muted">Loading Enterprise Platform…</p>
-        <div className="mt-4 h-1 w-56 overflow-hidden rounded-full bg-line">
+        <p className="mt-6 text-sm text-[#5A5A78]">Loading Enterprise Platform…</p>
+        <div className="mt-4 h-1 w-56 overflow-hidden rounded-full bg-[#1C1C34]">
           <div className="h-full rounded-full bg-gradient-to-r from-accent to-accent-light animate-progress" />
         </div>
       </div>

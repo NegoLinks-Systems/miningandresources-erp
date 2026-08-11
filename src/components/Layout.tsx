@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import {
   Banknote, Bell, Bot, Compass, Database, FlaskConical, Factory, FileText, Layers, LayoutDashboard,
   Leaf, LogOut, Map, Menu, MessageSquare, Mountain, Package, Route, ScrollText, Settings,
-  ShieldCheck, Ship, ShoppingCart, Truck, Users, X, Zap,
+  Moon, ShieldCheck, Ship, ShoppingCart, Sun, Truck, Users, X, Zap,
 } from 'lucide-react'
 import { useApp } from '@/lib/store'
 import { MODULES, MODULE_GROUPS } from '@/modules/registry'
@@ -37,7 +37,7 @@ function NavItem({ to, icon: Icon, label, onNavigate }: { to: string; icon: Reac
         `flex items-center gap-2.5 rounded-lg py-2 pr-3 text-sm font-medium transition ${
           isActive
             ? 'border-l-4 border-accent bg-accent/15 pl-2 font-semibold text-accent-light'
-            : 'border-l-4 border-transparent pl-2 text-txt-secondary hover:bg-white/[0.04] hover:text-white'
+            : 'border-l-4 border-transparent pl-2 text-txt-secondary hover:bg-accent/10 hover:text-txt'
         }`
       }
     >
@@ -48,7 +48,7 @@ function NavItem({ to, icon: Icon, label, onNavigate }: { to: string; icon: Reac
 }
 
 export default function Layout() {
-  const { user, logout, demo, org } = useApp()
+  const { user, logout, demo, org, theme, toggleTheme } = useApp()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
@@ -62,7 +62,7 @@ export default function Layout() {
   }, [org.name])
 
   return (
-    <div className="min-h-screen bg-base font-body text-white">
+    <div className="min-h-screen bg-base font-body text-txt">
       <DemoBanner />
       <div className="flex">
         <aside
@@ -100,7 +100,7 @@ export default function Layout() {
               </div>
             </nav>
             <div className="border-t border-line px-4 py-3 text-xs">
-              <p className="font-semibold text-white">{user?.name}</p>
+              <p className="font-semibold text-txt">{user?.name}</p>
               <p className="capitalize text-txt-muted">{user?.role.replace('_', ' ')}</p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function Layout() {
               <div className="relative">
                 <button
                   onClick={() => setNotifOpen((v) => !v)}
-                  className="relative rounded-lg p-2 text-txt-secondary transition hover:bg-white/[0.05] hover:text-white"
+                  className="relative rounded-lg p-2 text-txt-secondary transition hover:bg-accent/10 hover:text-txt"
                   aria-label="Notifications"
                 >
                   <Bell size={18} />
@@ -129,7 +129,7 @@ export default function Layout() {
                     {demo ? (
                       demo.notifications.map((n) => (
                         <div key={n.id} className="rounded-lg px-2 py-2 text-sm transition hover:bg-accent/10">
-                          <p className="text-white">{n.text}</p>
+                          <p className="text-txt">{n.text}</p>
                           <p className="text-xs text-txt-muted">{n.at}</p>
                         </div>
                       ))
@@ -140,8 +140,16 @@ export default function Layout() {
                 )}
               </div>
               <button
+                onClick={toggleTheme}
+                className="rounded-lg p-2 text-txt-secondary transition hover:bg-accent/10 hover:text-txt"
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+              >
+                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+              <button
                 onClick={async () => { await logout(); navigate('/') }}
-                className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-txt-secondary transition hover:bg-white/[0.05] hover:text-white"
+                className="flex items-center gap-1.5 rounded-lg p-2 text-sm font-medium text-txt-secondary transition hover:bg-accent/10 hover:text-txt"
               >
                 <LogOut size={16} /> <span className="hidden sm:inline">Sign out</span>
               </button>

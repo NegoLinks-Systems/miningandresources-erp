@@ -56,8 +56,11 @@ const DEMO_USERS: (User & { password: string })[] = [
   { id: 'u-manager', name: 'Mine Manager', email: 'manager@negolinks.com', role: 'manager', password: 'demo1234' },
 ]
 
+export type Theme = 'dark' | 'light'
+
 interface AppState {
   user: User | null
+  theme: Theme
   org: OrgSettings
   ai: AISettings
   demo: DemoBundle | null
@@ -66,6 +69,7 @@ interface AppState {
   login: (email: string, password: string) => Promise<string | null>
   logout: () => Promise<void>
   restoreSession: () => Promise<void>
+  toggleTheme: () => void
   setOrg: (patch: Partial<OrgSettings>) => void
   setAI: (ai: AISettings) => void
 
@@ -91,6 +95,7 @@ export const useApp = create<AppState>()(
   persist(
     (set, get) => ({
       user: null,
+      theme: 'dark' as Theme,
       org: DEFAULT_ORG,
       ai: DEFAULT_AI,
       demo: null,
@@ -242,6 +247,8 @@ export const useApp = create<AppState>()(
           }
         })
       },
+
+      toggleTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
 
       log: (action, detail) => {
         set((s) => ({ audit: [entry(s.user?.name ?? 'System', action, detail), ...s.audit] }))

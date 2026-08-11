@@ -1,19 +1,28 @@
 /** @type {import('tailwindcss').Config} */
+// Colours resolve through CSS variables so the whole app can flip between the
+// NegoLinks dark base and a light surface without changing a single class name.
+const v = (name) => `rgb(var(${name}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        // Fixed NegoLinks brand constants (identical across the whole suite)
-        base: '#080810',
-        surface: '#0E0E1C',
-        card: '#131325',
-        line: '#1C1C34',
-        txt: { DEFAULT: '#FFFFFF', secondary: '#A0A0B8', muted: '#5A5A78' },
-        // NegoLinks gold — logo and brand wordmark only, never recolored
+        base: v('--c-base'),
+        surface: v('--c-surface'),
+        card: v('--c-card'),
+        line: v('--c-line'),
+        txt: {
+          DEFAULT: v('--c-txt'),
+          secondary: v('--c-txt-secondary'),
+          muted: v('--c-txt-muted'),
+        },
         gold: { light: '#F5D67A', DEFAULT: '#D4AF37', deep: '#A8860A' },
-        // Mining ERP product identity — Mineral Amber
-        accent: { light: '#D97706', DEFAULT: '#B45309', deep: '#92400E' },
+        accent: {
+          light: v('--c-accent-light'),
+          DEFAULT: v('--c-accent'),
+          deep: v('--c-accent-deep'),
+        },
         ok: '#22C55E', warn: '#F59E0B', danger: '#EF4444', info: '#3B82F6',
       },
       fontFamily: {
@@ -22,8 +31,8 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        glass: '0 8px 40px rgba(0,0,0,0.5)',
-        accent: '0 4px 20px rgba(180, 83, 9, 0.25)',
+        glass: 'var(--shadow-glass)',
+        accent: '0 4px 20px rgb(var(--c-accent) / 0.25)',
       },
       keyframes: {
         crystal: {
