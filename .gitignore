@@ -1,0 +1,38 @@
+# Dependencies — never commit these, npm install rebuilds them
+node_modules/
+
+# Build output — Vercel builds this itself
+dist/
+dist-ssr/
+*.local
+
+# Environment secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Editor / OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vercel
+.vercel
+
+# TypeScript build info
+*.tsbuildinfo
